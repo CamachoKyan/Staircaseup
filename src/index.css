@@ -1,0 +1,597 @@
+/* global.css */
+
+/* Bootstrap Reset y Tipografía */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Paleta global */
+:root {
+  --color-primary: #111216;
+  --color-primary-dark: #111216;
+  --color-secondary: #121317;
+  --color-bg: #141519;
+  --color-text: #141519;
+  --color-light: #dadbdf99;
+  --radius-lg: 12px;
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.25);
+  --font-serif: "Georgia", serif;
+  --font-sans: "Poppins", sans-serif;
+  
+}
+
+html {
+  scroll-behavior: smooth;
+}
+.book-card {
+  border-radius: 12px !important;
+  background-color: var(--color-light);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* RELACIÓN DE ASPECTO 2:1 */
+.book-card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 2 / 1; /* Mantiene la proporción */
+  overflow: hidden;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.book-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Títulos más limpios, con límite de líneas */
+.book-card-title {
+  font-size: 1.1rem;
+  line-height: 1.2;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Máximo 2 líneas */
+  -webkit-box-orient: vertical;
+}
+
+
+/* Reset y fuente global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.text-danger,.text-muted,.text-secondary{
+   color: #141519 !important;  
+}
+
+body {
+  font-family: var(--font-serif);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, var(--color-bg) 100%);
+  color: var(--color-text);
+  min-height: 100vh;
+}
+
+/* Aplicación de fondo sutil */
+.app-background {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, var(--color-bg) 100%);
+  min-height: 100vh;
+  color: var(--color-text);
+}
+
+/* Botones personalizados */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border: none;
+  border-radius: var(--radius-lg);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-secondary) 0%, #b00000 100%);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Tarjetas y paneles */
+.card {
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(5px);
+}
+
+.SideBar, .SearchBar{
+backdrop-filter: blur(5px);
+background-color: var(--color-light);
+}
+
+.card-header {
+  background: var(--color-primary);
+  color: white;
+  border-radius: 20px 20px 0 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 25px rgba(139, 0, 0, 0.3);
+} */
+
+
+/* Links */
+a {
+  color: var(--color-primary);
+  transition: color 0.3s;
+}
+a:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--color-primary-dark) !important;
+}
+
+.nav-link,
+.navbar-brand {
+  color: white !important;
+}
+
+.nav-link:hover {
+  color: var(--color-secondary) !important;
+}
+/*
+.auth-background {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 1rem;
+  background-color: #ffffff;
+}
+
+.auth-card h3 {
+  font-weight: 600;
+  color: #1e88e5;
+}
+
+.auth-card a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.auth-card a:hover {
+  text-decoration: underline;
+}*/
+.profile-background {
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-card {
+  border-radius: 1rem;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.profile-icon {
+  font-size: 4rem;
+  color: #7b1fa2;
+}
+
+.profile-name {
+  font-weight: 600;
+  color: #4a148c;
+}
+
+
+/* Mejoras de tipografía y contraste */
+:root {
+  --color-primary: #141519;
+  --color-primary-dark: #0f1013;
+  --color-secondary: #4a4e6b;
+  --color-accent: #5d6399;
+  --color-text-light: #e8e9f0;
+  --color-text-muted: #a1a3b5;
+  --radius-xl: 16px;
+  --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Mejoras en textos */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-text-light);
+  letter-spacing: -0.01em;
+}
+
+.card-title, .card-header h5 {
+  font-weight: 600 !important;
+  color: #ffffff !important;
+}
+
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+.text-secondary {
+  color: var(--color-accent) !important;
+}
+
+/* Mejoras para formularios dentro del panel */
+.form-control, .form-select {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(74, 78, 107, 0.4) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 0.25rem rgba(93, 99, 153, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.form-label {
+  color: var(--color-text-light);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* Mejoras para tablas */
+.table {
+  color: var(--color-text-light) !important;
+}
+
+.table thead th {
+  background-color: rgba(74, 78, 107, 0.3) !important;
+  border-bottom: 2px solid var(--color-accent) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(74, 78, 107, 0.2) !important;
+}
+
+/* Mejoras para botones dentro del panel */
+.btn {
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  padding: 0.625rem 1.5rem !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-accent), #4a4e6b) !important;
+  border: none !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(74, 78, 107, 0.4) !important;
+}
+
+.btn-outline-primary {
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 21, 25, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Mejoras para modales y popovers */
+.modal-content {
+  backdrop-filter: blur(20px) !important;
+  background-color: rgba(20, 21, 25, 0.95) !important;
+  border: 1px solid rgba(74, 78, 107, 0.4) !important;
+  color: var(--color-text-light) !important;
+}
+
+/* Estados de hover mejorados */
+.list-group-item-action:hover {
+  transform: translateX(4px);
+  background-color: rgba(74, 78, 107, 0.2) !important;
+}
+
+/* Animaciones suaves */
+.fade-enter {
+  opacity: 0;
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease-in;
+}
+
+.fade-exit {
+  opacity: 1;
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+/* Estilos globales para SearchPage */
+:root {
+  --space-dark: #141519;
+  --ocean-blue: #4a4e6b;
+  --ocean-light: #5a5e82;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0d0;
+  --card-bg: rgba(20, 21, 25, 0.85);
+  --border-color: rgba(74, 78, 107, 0.3);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 21, 25, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4a4e6b 0%, #5a5e82 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a5e82 0%, #6a6e92 100%);
+}
+
+/* Animaciones suaves */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Mejoras para cards */
+.card-hover-effect {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(74, 78, 107, 0.3) !important;
+}
+
+/* Badges mejorados */
+.badge-gradient {
+  background: linear-gradient(135deg, #4a4e6b 0%, #5a5e82 100%);
+  color: white;
+  border: none;
+}
+
+/* Efecto de glassmorphism */
+.glass-effect {
+  background: rgba(20, 21, 25, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(74, 78, 107, 0.2);
+}
+
+/* Inputs con focus mejorado */
+.form-control:focus {
+  background: rgba(30, 31, 38, 0.95) !important;
+  border-color: #4a4e6b !important;
+  box-shadow: 0 0 0 0.25rem rgba(74, 78, 107, 0.25) !important;
+  color: #e0e0ff !important;
+}
+
+/* Botones con gradiente */
+.btn-gradient {
+  background: linear-gradient(135deg, #4a4e6b 0%, #3a3e5b 100%);
+  border: none;
+  color: white;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #5a5e82 0%, #4a4e6b 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(74, 78, 107, 0.3);
+}
+
+/* Animación de carga */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* CSS para placeholders claros en modo oscuro */
+
+/* Estilo base para inputs */
+.form-control::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1 !important;
+  font-weight: 400;
+}
+
+/* Estados específicos */
+.form-control:focus::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.form-control:disabled::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Para el SearchableSelect específicamente */
+.searchable-select input::placeholder {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 400;
+}
+
+/* Placeholders para otros elementos */
+select::placeholder,
+.searchable-select .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Variantes de colores para diferentes contextos */
+.placeholder-light::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.placeholder-muted::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Para inputs con fondo oscuro */
+.input-dark::placeholder,
+.bg-dark input::placeholder,
+.bg-dark .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+/* Placeholders para Bootstrap específicamente */
+.form-control::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+.form-control::-moz-placeholder { /* Firefox 19+ */
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+.form-control:-ms-input-placeholder { /* IE 10+ */
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+.form-control:-moz-placeholder { /* Firefox 18- */
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Para navegadores WebKit (Chrome, Safari, Edge) */
+::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Para Firefox */
+::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+  opacity: 1 !important;
+}
+
+/* Para Internet Explorer */
+:-ms-input-placeholder {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Estilo específico para el componente SearchableSelect */
+.searchable-select .form-control {
+  color: #ffffff !important;
+}
+
+.searchable-select .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-style: italic;
+}
+
+/* Estados hover/focus para mejor UX */
+.searchable-select .form-control:focus::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+}
+
+/* Clases utilitarias para diferentes niveles de opacidad */
+.placeholder-opacity-100::placeholder { opacity: 1 !important; }
+.placeholder-opacity-90::placeholder { opacity: 0.9 !important; }
+.placeholder-opacity-80::placeholder { opacity: 0.8 !important; }
+.placeholder-opacity-70::placeholder { opacity: 0.7 !important; }
+.placeholder-opacity-60::placeholder { opacity: 0.6 !important; }
+
+
+/* En tu index.css o App.css */
+@import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
+
+:root {
+  --font-japanese: 
+    "Kosugi Maru",
+    "Hiragino Maru Gothic ProN",
+    "Hiragino Kaku Gothic Pro",
+    "Yu Gothic",
+    "Meiryo",
+    sans-serif;
+}
+
+/* Aplicar a todo */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-japanese);
+}
+
+html, body {
+  font-family: var(--font-japanese);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Asegurar que elementos específicos usen la fuente */
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Para headings si quieres mantener consistencia */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-japanese);
+  font-weight: 700;
+}
