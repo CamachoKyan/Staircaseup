@@ -93,7 +93,6 @@ export default function SearchableSelect({
       
       if (!q && showAllOnEmpty) {
         setResults(allItems);
-        setOpen(true);
         return;
       }
 

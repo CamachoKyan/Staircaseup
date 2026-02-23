@@ -46,8 +46,9 @@ export default function Home() {
 
   return (
     <div style={{ 
-      minHeight: "100vh",
-      paddingTop: "56px", 
+      minHeight: "100dvh",
+      paddingTop: "56px",
+      position:"relative",
       background: "var(--bg-gradient)",
       overflowX: "hidden" // Evita scroll horizontal
     }}>
@@ -61,11 +62,11 @@ export default function Home() {
       <div style={{
         display: "flex",
         flexDirection: "column",
-        minHeight: "100vh"
+        minHeight: "100dvh"
       }}>
         {/* Sección Hero - Ocupa toda la pantalla visible inicialmente */}
         <section style={{
-          minHeight: "calc(100vh - 56px)", // Altura completa menos navbar
+          minHeight: "calc(100dvh - 56px)", // Altura completa menos navbar
           display: "flex",
           alignItems: "center",
           justifyContent: "center"

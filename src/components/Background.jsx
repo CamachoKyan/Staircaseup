@@ -16,7 +16,12 @@ export default function Background3D() {
     // Renderer
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(window.devicePixelRatio);
-    renderer.setSize(window.innerWidth, (window.innerHeight - NAVBAR_HEIGHT));
+    
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    renderer.setSize(width, height);
+
     container.appendChild(renderer.domElement);
 
     // Scene
@@ -26,8 +31,8 @@ export default function Background3D() {
 // 1. Crear canvas que generará el fondo
 // --------------------------------------------------
 const bgCanvas = document.createElement("canvas");
-bgCanvas.width = window.innerWidth;
-bgCanvas.height = (window.innerHeight - NAVBAR_HEIGHT);
+bgCanvas.width = container.clientWidth;
+bgCanvas.height = container.clientHeight;
 const bgCtx = bgCanvas.getContext("2d");
 
 // Función para dibujar el fondo completo
@@ -186,7 +191,7 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
     // Camera
     const camera = new THREE.PerspectiveCamera(
       60,
-      window.innerWidth / (window.innerHeight - NAVBAR_HEIGHT),
+      container.clientWidth / container.clientHeight,
       0.1,
       100
     );
@@ -240,7 +245,7 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
         const bounds = new THREE.Box3().setFromObject(model);
         minY = bounds.min.y;
         maxY = bounds.max.y;
-        console.log("Model Y-range:", minY, "→", maxY);
+        //console.log("Model Y-range:", minY, "→", maxY);
 
         // For each mesh: modify material via onBeforeCompile to inject step-fade logic
         model.traverse((child) => {
@@ -347,7 +352,7 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
         // start fade
         fadeTime = 0;
         fadeActive = true;
-        console.log(`Stepped fade (${STEPS} steps, ${DURATION}s) started ✔`);
+        //console.log(`Stepped fade (${STEPS} steps, ${DURATION}s) started ✔`);
       },
       undefined,
       (err) => {
@@ -364,7 +369,7 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
         isScrolling = false;
       }, 120);
 
-      const scrollMax = document.body.scrollHeight - (window.innerHeight - NAVBAR_HEIGHT);
+      const scrollMax = document.body.scrollHeight - container.clientHeight;
       const scrollPercent = scrollMax > 0 ? window.scrollY / scrollMax : 0;
       scrollRotation = scrollPercent * Math.PI * 0.375;
     };
@@ -442,17 +447,30 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
     animate();
 
     // resize
-    const onResize = () => {
-      renderer.setSize(window.innerWidth, (window.innerHeight - NAVBAR_HEIGHT));
+    let lastWidth = container.clientWidth;
 
-      camera.aspect = window.innerWidth / (window.innerHeight - NAVBAR_HEIGHT);
-      camera.updateProjectionMatrix();
+const onResize = () => {
+  const newWidth = container.clientWidth;
 
-      bgCanvas.width = window.innerWidth;
-      bgCanvas.height = (window.innerHeight - NAVBAR_HEIGHT);
-      drawBackground();
-      bgTexture.needsUpdate = true;
-    };
+  // Solo reaccionar si cambia el ancho (rotación o desktop resize)
+  if (newWidth !== lastWidth) {
+    lastWidth = newWidth;
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    renderer.setSize(width, height);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+    bgCanvas.width = width;
+    bgCanvas.height = height;
+
+    drawBackground();
+    bgTexture.needsUpdate = true;
+  }
+};
 
     window.addEventListener("resize", onResize);
 
@@ -481,8 +499,8 @@ bgTexture.colorSpace = THREE.SRGBColorSpace;
   position: "fixed",
   top: NAVBAR_HEIGHT + "px", // empieza debajo del navbar
   left: 0,
-  width: "100vw",
-  height: `calc(100vh - ${NAVBAR_HEIGHT}px)`, // resta la altura del navbar
+  width: "100%",
+  height: "100%", // resta la altura del navbar
   zIndex: -1,
   pointerEvents: "none",
 }}

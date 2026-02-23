@@ -45,6 +45,11 @@ export default function Register() {
       return;
     }
 
+    if (!email || !firstName || !lastName) {
+      setErrorMsg("Por favor completa todos los campos requeridos");
+      return;
+    }
+
     setIsRegistering(true);
 
     try {
@@ -56,11 +61,22 @@ export default function Register() {
         navigate("/profile");
       }, 2000);
     } catch (err) {
-      setErrorMsg(
-        err.message.includes("already registered") 
-          ? "Este email ya está registrado"
-          : err.message || "Error al crear la cuenta"
-      );
+      console.error("Registration error:", err);
+      
+      // Manejar errores específicos
+      let errorMessage = "Error al crear la cuenta";
+      
+      if (err.message.includes("already registered") || err.message.includes("already exists")) {
+        errorMessage = "Este email ya está registrado";
+      } else if (err.message.includes("password")) {
+        errorMessage = "La contraseña no cumple con los requisitos de seguridad";
+      } else if (err.message.includes("email")) {
+        errorMessage = "Por favor introduce un email válido";
+      } else if (err.message.includes("rate limit")) {
+        errorMessage = "Demasiados intentos. Por favor espera unos minutos";
+      }
+      
+      setErrorMsg(errorMessage);
     } finally {
       setIsRegistering(false);
     }
@@ -188,7 +204,7 @@ export default function Register() {
                           fontWeight: '500'
                         }}>
                           <FaUser className="me-2" />
-                          Nombre
+                          Nombre *
                         </label>
                         <Form.Control
                           type="text"
@@ -223,7 +239,7 @@ export default function Register() {
                           fontWeight: '500'
                         }}>
                           <FaUser className="me-2" />
-                          Apellido
+                          Apellido *
                         </label>
                         <Form.Control
                           type="text"
@@ -258,7 +274,7 @@ export default function Register() {
                       fontWeight: '500'
                     }}>
                       <FaEnvelope className="me-2" />
-                      Correo electrónico
+                      Correo electrónico *
                     </label>
                     <Form.Control
                       type="email"
@@ -291,7 +307,7 @@ export default function Register() {
                       fontWeight: '500'
                     }}>
                       <FaLock className="me-2" />
-                      Contraseña
+                      Contraseña *
                     </label>
                     <Form.Control
                       type="password"
@@ -332,7 +348,7 @@ export default function Register() {
                       fontWeight: '500'
                     }}>
                       <FaLock className="me-2" />
-                      Confirmar Contraseña
+                      Confirmar Contraseña *
                     </label>
                     <Form.Control
                       type="password"
@@ -423,7 +439,7 @@ export default function Register() {
                   className="w-100 d-flex align-items-center justify-content-center py-2"
                   style={{
                     border: '1px solid rgba(74, 78, 107, 0.4)',
-                    borderRadius: '12px',
+                    borderRadius: '12box',
                     color: 'rgba(255, 255, 255, 0.8)',
                     fontSize: '0.95rem'
                   }}

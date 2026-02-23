@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
-import { Container, Row, Col, Card, Alert, Spinner, Badge, ProgressBar, Button } from "react-bootstrap";
-import { FaUserCircle, FaEnvelope, FaUserShield, FaBook, FaHeart, FaClock, FaCalendarCheck, FaCalendarTimes, FaShieldAlt, FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { Container, Row, Col, Card, Alert, Spinner, Badge, Button, Modal } from "react-bootstrap";
+import { FaUserCircle, FaEnvelope, FaUserShield, FaBook, FaHeart, FaClock, FaCalendarCheck, FaCalendarTimes, FaShieldAlt, FaCheckCircle, FaTimesCircle, FaSignOutAlt, FaExclamationTriangle } from "react-icons/fa";
 import { motion } from "framer-motion";
 import MfaSetup from "../components/2FA";
 import NavbarComponent from "../components/Navbar";
@@ -15,6 +16,9 @@ export default function UserProfile() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
   const [likedError, setLikedError] = useState("");
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -64,6 +68,19 @@ export default function UserProfile() {
 
     fetchData();
   }, []);
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+      await supabase.auth.signOut();
+      navigate("/");
+    } catch (err) {
+      console.error("Error al cerrar sesión:", err);
+    } finally {
+      setLoggingOut(false);
+      setShowLogoutModal(false);
+    }
+  };
 
   const getRoleColor = (role) => {
     switch (role) {
@@ -135,6 +152,84 @@ return (
       <Background3D />
       <NavbarComponent />
 
+      {/* Modal de confirmación para logout */}
+      <Modal
+        show={showLogoutModal}
+        onHide={() => setShowLogoutModal(false)}
+        centered
+        contentClassName="border-0"
+      >
+        <Modal.Body className="p-4" style={{
+          background: 'linear-gradient(135deg, #141519 0%, #1a1b20 100%)',
+          border: '1px solid rgba(74, 78, 107, 0.3)',
+          borderRadius: '20px'
+        }}>
+          <div className="text-center mb-4">
+            <div className="mb-3" style={{
+              width: '60px',
+              height: '60px',
+              margin: '0 auto',
+              borderRadius: '50%',
+              background: 'rgba(220, 53, 69, 0.1)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              border: '2px solid rgba(220, 53, 69, 0.3)'
+            }}>
+              <FaExclamationTriangle size={28} color="#dc3545" />
+            </div>
+            <h5 className="mb-2" style={{ color: '#e0e0ff', fontWeight: '600' }}>
+              ¿Cerrar sesión?
+            </h5>
+            <p className="mb-0" style={{ color: '#a0a0d0', fontSize: '0.95rem' }}>
+              Serás redirigido a la página de inicio de sesión
+            </p>
+          </div>
+
+          <div className="d-flex justify-content-center gap-3 mt-4">
+            <Button
+              variant="outline-light"
+              onClick={() => setShowLogoutModal(false)}
+              disabled={loggingOut}
+              style={{
+                borderColor: 'rgba(74, 78, 107, 0.5)',
+                color: '#e0e0ff',
+                borderRadius: '10px',
+                padding: '0.5rem 2rem',
+                minWidth: '120px'
+              }}
+            >
+              Cancelar
+            </Button>
+            <Button
+              variant="danger"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="d-flex align-items-center justify-content-center"
+              style={{
+                background: 'linear-gradient(135deg, #dc3545, #c82333)',
+                border: 'none',
+                borderRadius: '10px',
+                padding: '0.5rem 2rem',
+                minWidth: '120px'
+              }}
+            >
+              {loggingOut ? (
+                <>
+                  <Spinner animation="border" size="sm" className="me-2" />
+                  Saliendo...
+                </>
+              ) : (
+                <>
+                  <FaSignOutAlt className="me-2" />
+                  Sí, salir
+                </>
+              )}
+            </Button>
+          </div>
+        </Modal.Body>
+      </Modal>
+
       <Container className="flex-grow-1 py-5">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -205,6 +300,27 @@ return (
                       <div style={{ color: '#e0e0ff', fontWeight: '500' }}>
                         {profile?.created_at ? formatDate(profile.created_at) : 'Fecha no disponible'}
                       </div>
+                    </div>
+
+                    {/* Botón de logout */}
+                    <div className="mt-4 pt-3 border-top" style={{ borderColor: 'rgba(74, 78, 107, 0.3)' }}>
+                      <Button
+                        variant="outline-danger"
+                        onClick={() => setShowLogoutModal(true)}
+                        className="w-100 d-flex align-items-center justify-content-center"
+                        style={{
+                          borderColor: 'rgba(220, 53, 69, 0.4)',
+                          color: '#ff6b7d',
+                          borderRadius: '10px',
+                          padding: '0.6rem',
+                          fontSize: '0.95rem',
+                          fontWeight: '500',
+                          transition: 'all 0.3s ease'
+                        }}
+                      >
+                        <FaSignOutAlt className="me-2" />
+                        Cerrar Sesión
+                      </Button>
                     </div>
                   </Card.Body>
                 </Card>

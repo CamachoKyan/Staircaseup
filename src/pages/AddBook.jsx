@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Form, Button, Alert, Row, Col, Spinner, Card} from "react-bootstrap";
 import { useBooks } from "../hooks/useBooks";
 import { supabase } from "../lib/supabaseClient";
-import SearchableSelect from "../components/SearchableSelect";
+import SearchableSelectAdmin from "../components/SearchableSelectAdmin";
 import { useTags } from "../hooks/useTags";
 import TagInput from "../components/TagInput";
 import { FaBookMedical, FaInfoCircle, FaTags, FaAlignLeft, FaImage, FaCloudUploadAlt, FaExclamationCircle, FaSave, FaCheckCircle, FaExclamationTriangle } from 'react-icons/fa';
@@ -194,7 +194,7 @@ return (
                 }}>
                   Autor <span style={{ color: '#ff6b6b' }}>*</span>
                 </Form.Label>
-                <SearchableSelect
+                <SearchableSelectAdmin
                   table="author"
                   idField="author_id"
                   textField="name"
@@ -280,7 +280,7 @@ return (
                 }}>
                   Categoría <span style={{ color: '#ff6b6b' }}>*</span>
                 </Form.Label>
-                <SearchableSelect
+                <SearchableSelectAdmin
                   table="category"
                   idField="category_id"
                   textField="name"
@@ -316,7 +316,7 @@ return (
                 }}>
                   Editorial <span style={{ color: '#ff6b6b' }}>*</span>
                 </Form.Label>
-                <SearchableSelect
+                <SearchableSelectAdmin
                   table="publisher"
                   idField="publisher_id"
                   textField="publisher_name"

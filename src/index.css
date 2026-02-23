@@ -3,6 +3,7 @@
 /* Bootstrap Reset y Tipografía */
 @import "bootstrap/dist/css/bootstrap.min.css";
 
+
 /* Paleta global */
 :root {
   --color-primary: #111216;
@@ -17,6 +18,11 @@
   --font-sans: "Poppins", sans-serif;
   
 }
+
+body {
+    overscroll-behavior-x: none;
+}
+
 
 html {
   scroll-behavior: smooth;
@@ -73,13 +79,13 @@ body {
   font-family: var(--font-serif);
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, var(--color-bg) 100%);
   color: var(--color-text);
-  min-height: 100vh;
+  min-height: 100svh;
 }
 
 /* Aplicación de fondo sutil */
 .app-background {
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 50%, var(--color-bg) 100%);
-  min-height: 100vh;
+  min-height: 100svh;
   color: var(--color-text);
 }
 
@@ -557,9 +563,9 @@ select::placeholder,
 .placeholder-opacity-60::placeholder { opacity: 0.6 !important; }
 
 
-/* En tu index.css o App.css */
+/* En tu index.css o App.css 
 @import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap');
-
+*/
 :root {
   --font-japanese: 
     "Kosugi Maru",

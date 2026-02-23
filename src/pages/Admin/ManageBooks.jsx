@@ -85,7 +85,7 @@ export default function BookManagement() {
   // si hay un libro seleccionado para editar, mostramos BookEditor
   if (editingBook) {
     return (
-      <div className="p-3" style={{ minHeight: "100vh" }}>
+      <div className="p-3" style={{ minHeight: "100dvh" }}>
         <Button 
           variant="secondary" 
           className="mb-3" 
@@ -98,14 +98,24 @@ export default function BookManagement() {
         >
           ← Volver a la lista
         </Button>
-        <BookEditor book={editingBook} onSaved={() => { setEditingBook(null); searchBooks(); }} />
+        <BookEditor 
+  book={editingBook} 
+  onSaved={() => { 
+    setEditingBook(null); 
+    searchBooks(); 
+  }}
+  onDeleted={() => {
+    setEditingBook(null);
+    searchBooks();
+  }}
+/>
       </div>
     );
   }
 
   // vista normal de lista de libros
   return (
-    <div className="p-3" style={{ minHeight: "100vh" }}>
+    <div className="p-3" style={{ minHeight: "100dvh" }}>
       <Container fluid>
         <Row className="g-4">
           {/* Sidebar de filtros */}

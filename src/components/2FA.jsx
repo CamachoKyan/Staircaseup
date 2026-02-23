@@ -16,10 +16,10 @@ export default function TwoFactorAuth() {
     async function fetchFactors() {
       const { data, error } = await supabase.auth.mfa.listFactors();
       if (error) {
-        console.error("[MFA DEBUG] listFactors error:", error);
+        //console.error("[MFA DEBUG] listFactors error:", error);
         setError(error.message);
       } else {
-        console.log("[MFA DEBUG] listFactors result:", data);
+        //console.log("[MFA DEBUG] listFactors result:", data);
         const totpFactor = data?.totp?.[0];
         if (totpFactor) {
           setFactor({
@@ -42,7 +42,7 @@ export default function TwoFactorAuth() {
     setLoading(true);
     setError("");
     try {
-      console.log("[MFA DEBUG] Iniciando enroll...");
+      //console.log("[MFA DEBUG] Iniciando enroll...");
       
       // Primero eliminamos cualquier factor existente no verificado
       const { data: existingFactors } = await supabase.auth.mfa.listFactors();
@@ -113,9 +113,9 @@ export default function TwoFactorAuth() {
         challengeId: data.id,
         factorId: factor.factorId 
       });
-      console.log("[MFA DEBUG] challenge result:", data);
+      //console.log("[MFA DEBUG] challenge result:", data);
     } catch (err) {
-      console.error("[MFA DEBUG] Error createChallenge:", err);
+      //console.error("[MFA DEBUG] Error createChallenge:", err);
       setError(err.message);
     } finally {
       setLoading(false);
@@ -157,7 +157,7 @@ export default function TwoFactorAuth() {
 
       if (error) throw error;
 
-      console.log("[MFA DEBUG] verify result:", data);
+      //console.log("[MFA DEBUG] verify result:", data);
       
       setFactor(prev => prev ? {...prev, status: "verified"} : null);
       setChallenge(null);
@@ -168,9 +168,9 @@ export default function TwoFactorAuth() {
       alert("✅ TOTP verificado con éxito! La autenticación de dos factores está ahora activa.");
       
       const { data: factorsData } = await supabase.auth.mfa.listFactors();
-      console.log("[MFA DEBUG] Factores actualizados:", factorsData);
+      //console.log("[MFA DEBUG] Factores actualizados:", factorsData);
     } catch (err) {
-      console.error("[MFA DEBUG] Error verifyTotp:", err);
+      //console.error("[MFA DEBUG] Error verifyTotp:", err);
       setError(err.message || "Error al verificar el código. Asegúrate de que el código sea correcto y no haya expirado.");
     } finally {
       setLoading(false);
@@ -200,7 +200,7 @@ export default function TwoFactorAuth() {
       setTotpCode("");
       alert("❌ MFA desactivado correctamente!");
     } catch (err) {
-      console.error("[MFA DEBUG] Error disableMfa:", err);
+      //console.error("[MFA DEBUG] Error disableMfa:", err);
       setError(err.message);
     } finally {
       setLoading(false);

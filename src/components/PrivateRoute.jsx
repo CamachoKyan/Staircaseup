@@ -59,7 +59,7 @@ export default function PrivateRoute({ children }) {
   }, []);
 
   if (loading) return <p className="text-center mt-5">Verificando permisos...</p>;
-  if (!allowed) return <Navigate to="/not-authorized" replace />;
+  if (!allowed) return <Navigate to="/" replace />;
 
   return children;
 }

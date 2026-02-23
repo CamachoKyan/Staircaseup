@@ -1,3 +1,4 @@
+// hooks/useAuth.js
 import { useState, useEffect, useRef } from "react";
 import { supabase } from "../lib/supabaseClient";
 
@@ -132,6 +133,60 @@ export function useAuth() {
     } catch (err) {
       console.error("[AUTH DEBUG] Error checking MFA completion:", err);
       return false;
+    }
+  };
+
+  // FUNCIÓN REGISTER AÑADIDA
+  const register = async (email, password, firstName, lastName) => {
+    console.log("[AUTH DEBUG] Starting registration for:", email);
+    
+    try {
+      // Registrar usuario en Supabase Auth
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName,
+          },
+        },
+      });
+
+      if (error) {
+        console.error("[AUTH DEBUG] Registration error:", error);
+        throw error;
+      }
+
+      console.log("[AUTH DEBUG] Registration successful:", data);
+
+      // Opcional: Crear perfil de usuario en tu tabla de base de datos
+      if (data.user) {
+        try {
+          const { error: profileError } = await supabase
+            .from('profiles')
+            .insert({
+              id: data.user.id,
+              email: data.user.email,
+              first_name: firstName,
+              last_name: lastName,
+              created_at: new Date().toISOString(),
+            });
+
+          if (profileError) {
+            console.warn("[AUTH DEBUG] Profile creation warning:", profileError);
+            // No lanzar error aquí para no bloquear el registro
+            // El usuario puede crear su perfil más tarde
+          }
+        } catch (profileErr) {
+          console.warn("[AUTH DEBUG] Profile creation error:", profileErr);
+        }
+      }
+
+      return data.user;
+    } catch (err) {
+      console.error("[AUTH DEBUG] Registration failed:", err);
+      throw err;
     }
   };
 
@@ -316,6 +371,7 @@ export function useAuth() {
 
   return { 
     user, 
+    register, // AÑADIDO
     login, 
     logout, 
     verifyOtp, 
